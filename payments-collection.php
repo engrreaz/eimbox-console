@@ -247,6 +247,32 @@
         if (!selected.length) return alert('কোনো রেকর্ড নির্বাচন করুন');
         window.open(`payments/selected-receipts.php?prs=${selected.join(',')}&mode=pdf`);
     }
+
+    // Collection Report: checkbox-এ selected row থাকলে শুধু সেগুলো,
+    // না থাকলে বর্তমান filter অনুযায়ী পুরো list-এর report হবে।
+    function getCollectionReportUrl(mode) {
+        const selected = [...document.querySelectorAll('.row-checkbox:checked')].map(cb => cb.value);
+        const params = new URLSearchParams({
+            slot: $('#slot-main').val() || '',
+            session: $('#session-main').val() || '',
+            cls: $('#class-main').val() || '',
+            sec: $('#section-main').val() || '',
+            dateFrom: $('#date-from-main').val() || '',
+            dateTo: $('#date-to-main').val() || '',
+            collector: $('#collector-main').val() || '',
+            prs: selected.join(','),
+            mode: mode
+        });
+        return 'payments/collection-report-print.php?' + params.toString();
+    }
+
+    function printSelectedReport() {
+        window.open(getCollectionReportUrl('print'), '_blank');
+    }
+
+    function downloadSelectedReport() {
+        window.open(getCollectionReportUrl('pdf'), '_blank');
+    }
 </script>
 
 
